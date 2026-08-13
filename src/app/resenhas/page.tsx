@@ -1,11 +1,22 @@
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { ReviewCard } from '@/components/ReviewCard';
+import { ResenhasBrowser } from '@/components/ResenhasBrowser';
 import reviewsData from '@/data/reviews.json';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Resenhas',
+  description: 'Leituras comentadas por quem passou pelo acervo da AQPI. Descubra seu próximo livro antes de gastar sua ficha.',
+  alternates: { canonical: '/resenhas' },
+  openGraph: {
+    title: 'Resenhas | AQPI',
+    description: 'Leituras comentadas por quem passou pelo acervo da AQPI.',
+    url: '/resenhas',
+    type: 'website',
+  },
+};
 
 export default function Resenhas() {
-  const categories = ['Todas', 'Clássicos', 'Não-ficção', 'Desenvolvimento Pessoal', 'Ficção'];
-
   return (
     <>
       <Header />
@@ -18,26 +29,7 @@ export default function Resenhas() {
         </section>
         
         <section className="max-w-[1280px] mx-auto px-6 py-16">
-          <div className="flex flex-wrap gap-4 mb-16 justify-center border-b border-[var(--color-aqpi-sage)]/20 pb-8">
-            {categories.map((cat, i) => (
-              <button 
-                key={i} 
-                className={`px-8 py-3 rounded-full font-bold text-sm transition-colors shadow-sm ${
-                  i === 0 
-                    ? 'bg-[var(--color-aqpi-terracotta)] text-white border border-transparent' 
-                    : 'bg-card text-foreground border border-border hover:border-[var(--color-aqpi-terracotta)] hover:text-[var(--color-aqpi-terracotta)]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {reviewsData.map(review => (
-              <ReviewCard key={review.id} review={review} />
-            ))}
-          </div>
+          <ResenhasBrowser reviews={reviewsData} />
         </section>
       </main>
       <Footer />

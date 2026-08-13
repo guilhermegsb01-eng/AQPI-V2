@@ -8,6 +8,38 @@ import { ArrowLeft, Clock } from 'lucide-react';
 import reviewsData from '@/data/reviews.json';
 import booksData from '@/data/books.json';
 import { BookCard } from '@/components/BookCard';
+import type { Metadata } from 'next';
+
+export function generateStaticParams() {
+  return reviewsData.map((review) => ({ slug: review.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const review = reviewsData.find(r => r.slug === slug);
+
+  if (!review) {
+    return { title: 'Resenha não encontrada' };
+  }
+
+  const book = booksData.find(b => b.id === review.bookId);
+
+  return {
+    title: review.title,
+    description: review.lead.slice(0, 155),
+    authors: [{ name: review.authorName }],
+    alternates: { canonical: `/resenhas/${review.slug}` },
+    openGraph: {
+      title: `${review.title} | AQPI`,
+      description: review.lead.slice(0, 155),
+      url: `/resenhas/${review.slug}`,
+      type: 'article',
+      publishedTime: review.publishedAt,
+      authors: [review.authorName],
+      images: book ? [{ url: book.coverUrl, alt: `Capa de ${book.title}` }] : undefined,
+    },
+  };
+}
 
 export default async function ResenhaIndividual({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -34,7 +66,7 @@ export default async function ResenhaIndividual({ params }: { params: Promise<{ 
             <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-aqpi-navy)] via-[var(--color-aqpi-navy)]/80 to-transparent" />
             
             <div className="relative z-10 max-w-4xl mx-auto px-6 text-center text-white mt-20">
-              <CategoryBadge category={review.category as any} className="mb-6 bg-[var(--color-aqpi-terracotta)] text-white hover:bg-[var(--color-aqpi-terracotta)]/90 px-4 py-1.5" />
+              <CategoryBadge category={review.category} className="mb-6 bg-[var(--color-aqpi-terracotta)] text-white hover:bg-[var(--color-aqpi-terracotta)]/90 px-4 py-1.5" />
               <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6 tracking-tight">
                 {review.title}
               </h1>
@@ -70,7 +102,7 @@ export default async function ResenhaIndividual({ params }: { params: Promise<{ 
               <div className="lg:col-span-4 lg:col-start-9 hidden lg:block">
                 <div className="sticky top-28 bg-[var(--color-aqpi-cream)] p-6 rounded-2xl border border-[var(--color-aqpi-sage)]/20 shadow-sm">
                   <h4 className="font-bold text-[var(--color-aqpi-navy)] mb-6 uppercase tracking-widest text-sm text-center">Livro Resenhado</h4>
-                  <BookCard book={book as any} />
+                  <BookCard book={book} />
                 </div>
               </div>
             )}

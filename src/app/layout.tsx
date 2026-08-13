@@ -20,7 +20,24 @@ export const metadata: Metadata = {
     description: "Troque. Leia. Repita. Conectando leitores a livros que transformam.",
     type: "website",
     locale: "pt_BR",
+    siteName: "AQPI",
+    url: "/",
+    images: [
+      {
+        url: "/images/hero-illustration.png",
+        width: 1200,
+        height: 630,
+        alt: "Mascote da AQPI lendo um livro",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "AQPI | A Quem Pode Interessar",
+    description: "Troque. Leia. Repita.",
+    images: ["/images/hero-illustration.png"],
+  },
+  alternates: { canonical: "/" },
   metadataBase: new URL("https://aqpi.com.br"),
 };
 

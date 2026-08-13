@@ -147,7 +147,7 @@ export default function Home() {
             <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
               {featuredBooks.map((book) => (
                 <div key={book.id}>
-                  <BookCard book={book as any} />
+                  <BookCard book={book} />
                 </div>
               ))}
             </StaggerContainer>
@@ -252,7 +252,7 @@ export default function Home() {
             }}
             aria-hidden="true"
           >
-            "
+            &ldquo;
           </div>
 
           <div className="relative z-10 max-w-[1200px] mx-auto px-6 space-y-4 md:space-y-6">

@@ -2,18 +2,18 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, type Transition, type Variants } from 'framer-motion';
 import { useCountUp } from '@/lib/useCountUp';
 
 // Spring easing for slide-in
-const springTransition = { type: 'spring', stiffness: 100, damping: 20 };
+const springTransition: Transition = { type: 'spring', stiffness: 100, damping: 20 };
 
-const wordVariants = {
+const wordVariants: Variants = {
   hidden:  { opacity: 0, y: 24, filter: 'blur(4px)' },
   visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: springTransition },
 };
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } },
 };

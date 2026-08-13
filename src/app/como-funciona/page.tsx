@@ -5,6 +5,19 @@ import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { BookPlus, CheckCircle, Ticket, BookOpen } from 'lucide-react';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Como funciona',
+  description: 'Doe um livro, ganhe uma ficha, resgate outro. Entenda em quatro passos como funciona a troca de livros por fichas na AQPI.',
+  alternates: { canonical: '/como-funciona' },
+  openGraph: {
+    title: 'Como funciona | AQPI',
+    description: 'Doe um livro, ganhe uma ficha, resgate outro. Em quatro passos.',
+    url: '/como-funciona',
+    type: 'website',
+  },
+};
 
 export default function ComoFunciona() {
   const steps = [

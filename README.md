@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AQPI — A Quem Pode Interessar
 
-## Getting Started
+Plataforma de troca de livros baseada em fichas. **Troque. Leia. Repita.**
 
-First, run the development server:
+Você doa um livro que já leu, recebe uma ficha, e usa essa ficha para resgatar
+qualquer outro livro do acervo.
+
+## Stack
+
+- **Next.js 16.2.4** (App Router) + React 19
+- **Tailwind CSS v4** — design system em `src/app/globals.css`
+- **shadcn/ui** sobre `@base-ui/react` (não radix)
+- **Framer Motion** para animações de entrada e hover
+- **next-themes** para dark mode
+
+## Rodando localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Estrutura
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/           Rotas (App Router)
+│   ├── acervo/          lista + /[slug] detalhe do livro
+│   ├── resenhas/        lista + /[slug] leitura da resenha
+│   ├── como-funciona/   passo a passo das fichas
+│   ├── sobre/  contato/
+│   ├── robots.ts  sitemap.ts   SEO
+│   └── error.tsx  not-found.tsx
+├── components/    Componentes da AQPI + ui/ (shadcn)
+├── data/          Dados mock em JSON (books, reviews, user)
+└── lib/           utils.ts, useCountUp.ts
+```
 
-## Learn More
+## Dados
 
-To learn more about Next.js, take a look at the following resources:
+Hoje o site roda com dados mock em `src/data/`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Arquivo | Conteúdo |
+|---|---|
+| `books.json` | 8 livros, com `slug`, `category`, `status` (`disponivel` / `reservado` / `trocado`) e `coverUrl` do OpenLibrary |
+| `reviews.json` | 3 resenhas, ligadas a livros por `bookId` |
+| `user.json` | Usuário fictício com saldo de fichas |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+As capas vêm de `covers.openlibrary.org` — os domínios permitidos estão em
+`next.config.ts`.
 
-## Deploy on Vercel
+## Assets
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `public/images/` — imagens usadas pelo site (mascote, ilustrações do hero e dos passos)
+- `images/` — assets de origem da marca, fora do build
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Convenções
+
+Regras de design system, tom de voz e boas práticas de código estão em
+[`AGENTS.md`](./AGENTS.md). Leia antes de mexer no visual.

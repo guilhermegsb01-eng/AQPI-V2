@@ -1,5 +1,20 @@
 # AQPI Web Platform - AGENTS.md
 
+<!-- BEGIN:nextjs-agent-rules -->
+## This is NOT the Next.js you know
+
+Este projeto usa **Next.js 16.2.4**. Esta versão tem breaking changes — APIs,
+convenções e estrutura de arquivos podem todas divergir do seu conhecimento de
+treino. Leia o guia relevante em `node_modules/next/dist/docs/` antes de
+escrever qualquer código. Preste atenção aos avisos de depreciação.
+
+Pontos que já mordem neste projeto:
+- `params` em rotas dinâmicas é uma **Promise** — `const { slug } = await params`
+- Páginas de rota dinâmica precisam de `generateStaticParams` para serem estáticas
+<!-- END:nextjs-agent-rules -->
+
+---
+
 ## Identidade e Tom
 A AQPI ("A Quem Pode Interessar") é uma plataforma de troca de livros baseada em fichas.
 **Missão:** Conectar leitores a livros que transformam.
@@ -54,7 +69,7 @@ Alterna entre seções frias e quentes para criar ritmo visual:
 ---
 
 ## Arquitetura
-- **Framework:** Next.js 15 App Router (`/src/app`)
+- **Framework:** Next.js 16.2.4 App Router (`/src/app`)
 - **Dados Mock:** `src/data/books.json`, `src/data/reviews.json`, `src/data/user.json`
 - **Ícones:** lucide-react (v1.11 — nota: `Instagram` não existe nesta versão; usar SVG inline)
 
@@ -66,11 +81,13 @@ Alterna entre seções frias e quentes para criar ritmo visual:
 | `ReviewCard` | Card de resenha magazine, prop `featured` para variante grande |
 | `CategoryCard` | Card de categoria com ícone editorial e hover colorido |
 | `ScrollReveal` | Wrapper Framer Motion para animações de entrada |
-| `StaggerContainer` | Container para animar filhos em sequência |
-| `CustomCursor` | Cursor customizado gold (desktop, prefers-reduced-motion) |
-| `SkeletonBookCard` | Loader esqueleto com shimmer para BookCard |
-| `Header` | Fixed 56px, glassmorphism no scroll, dark mode toggle |
-| `Footer` | Puramente Server Component — sem event handlers |
+| `StaggerContainer` | Container para animar filhos em sequência. **Exportado de `ScrollReveal.tsx`**, junto com `staggerItem` |
+| `CustomCursor` | Cursor customizado gold (desktop, prefers-reduced-motion). Montado uma vez em `providers.tsx` |
+| `SkeletonBookCard` | Loader esqueleto com shimmer. Usado pelos `loading.tsx` de `/acervo` e `/resenhas` |
+| `BookFilters` | Client Component. Busca + categorias + status. Comunica seleção via `onChange` |
+| `FichaCounter` | Saldo de fichas do usuário. Exibido no `Header` |
+| `Header` | Client Component. Fixed, glassmorphism no scroll, dark mode toggle |
+| `Footer` | Server Component — sem event handlers, sem `"use client"` |
 
 ---
 
@@ -93,10 +110,11 @@ Tokens dark mode definidos na classe `.dark` em `globals.css`.
 
 ## Boas Práticas (Agents)
 1. **CSS Variables:** sempre use `var(--color-aqpi-*)` — nunca hardcode cores.
-2. **Server vs Client:** Footer, Header são client. Páginas (`.tsx` em `/app`) são server — não importar `framer-motion` ou event handlers diretamente.
+2. **Server vs Client:** `Header` é client (toggle de tema); `Footer` é server. Páginas (`.tsx` em `/app`) são server — não importar `framer-motion` ou event handlers diretamente; envolva num Client Component.
 3. **Imagens:** `next/image` com `priority` apenas no hero; `loading="lazy"` nos demais. Passar `sizes` adequado.
 4. **Contraste AA:** texto sobre `aqpi-cream` deve ser `aqpi-charcoal` ou `aqpi-navy`.
 5. **Ícones Instagram:** `Instagram` não existe no lucide-react v1.11 — usar SVG inline.
 6. **Accordion:** usa `@base-ui/react` não `radix-ui` — prop é `multiple={false}` (não `type="single"`).
 7. **JSON data:** fazer cast `as any` ao passar dados do books.json para BookCard (o JSON não tem tipos literais).
 8. **Tipografia:** usar as classes `.text-*` em vez de utilities ad-hoc quando possível.
+9. **SEO:** toda página nova exporta `metadata` (estática) ou `generateMetadata` (dinâmica). Rotas `[slug]` exportam também `generateStaticParams`, e a rota nova entra no `src/app/sitemap.ts`.

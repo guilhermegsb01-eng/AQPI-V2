@@ -1,7 +1,8 @@
 import { BookCard } from './BookCard';
+import type { Book } from '@/lib/types';
 
 interface BookGridProps {
-  books: any[];
+  books: Book[];
 }
 
 export function BookGrid({ books }: BookGridProps) {

@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
-import { Moon, Sun, Ticket, Menu, X } from 'lucide-react';
+import { Moon, Sun, Menu, X } from 'lucide-react';
 import { AqpiLogo } from './AqpiLogo';
-import userData from '@/data/user.json';
+import { FichaCounter } from './FichaCounter';
 
 const navLinks = [
   { href: '/acervo',       label: 'Acervo'       },
@@ -18,11 +18,14 @@ const navLinks = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const { fichasBalance } = userData;
 
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    // Evita hidratação divergente: o tema real só é conhecido no cliente.
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 64);
@@ -68,17 +71,7 @@ export function Header() {
           {/* Right Actions */}
           <div className="flex items-center gap-3">
             {/* Fichas chip */}
-            <div
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-label"
-              style={{
-                border: '1px solid rgba(208,176,136,0.4)',
-                color: '#D0B088',
-              }}
-              aria-label={`${fichasBalance} fichas disponíveis`}
-            >
-              <Ticket size={14} />
-              <span>{fichasBalance} fichas</span>
-            </div>
+            <FichaCounter variant="outline" className="hidden sm:flex" />
 
             {/* Dark mode toggle */}
             {mounted && (
@@ -148,12 +141,7 @@ export function Header() {
               </Link>
             ))}
             <div className="py-4 flex items-center justify-between">
-              <div
-                className="flex items-center gap-1.5 text-label"
-                style={{ color: '#D0B088' }}
-              >
-                <Ticket size={14} /> {fichasBalance} fichas
-              </div>
+              <FichaCounter variant="bare" />
               <button className="btn-primary" style={{ padding: '8px 18px', fontSize: '14px' }}>
                 Entrar
               </button>

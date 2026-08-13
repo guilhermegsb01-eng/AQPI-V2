@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-type Category = 'ficcao' | 'nao-ficcao' | 'desenvolvimento-pessoal' | 'filosofia' | 'carreira' | 'classicos' | 'bom-para-comecar';
+import type { Review } from '@/lib/types';
 
 const categoryAccent: Record<string, string> = {
   'ficcao':                  'var(--color-aqpi-navy)',
@@ -26,7 +26,7 @@ const categoryLabel: Record<string, string> = {
   'bom-para-comecar':        'Bom para Começar',
 };
 
-export function ReviewCard({ review, featured = false }: { review: any; featured?: boolean }) {
+export function ReviewCard({ review, featured = false }: { review: Review; featured?: boolean }) {
   const accent = categoryAccent[review.category] ?? 'var(--color-aqpi-navy)';
   const label  = categoryLabel[review.category]  ?? review.category;
 

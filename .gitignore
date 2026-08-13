@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# pasta de descarte criada pela auditoria — apagar manualmente
+/_to_delete/

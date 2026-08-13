@@ -4,7 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
-type Category = 'ficcao' | 'nao-ficcao' | 'desenvolvimento-pessoal' | 'filosofia' | 'carreira' | 'classicos' | 'bom-para-comecar';
+import type { Category } from '@/lib/categories';
+import type { Book } from '@/lib/types';
 
 const categoryMeta: Record<Category, { label: string; accent: string }> = {
   'ficcao':               { label: 'Ficção',                accent: 'var(--color-aqpi-navy)'      },
@@ -15,16 +16,6 @@ const categoryMeta: Record<Category, { label: string; accent: string }> = {
   'classicos':            { label: 'Clássicos',             accent: 'var(--color-aqpi-navy)'       },
   'bom-para-comecar':     { label: 'Bom p/ Começar',        accent: 'var(--color-aqpi-sage)'       },
 };
-
-interface Book {
-  id: string;
-  slug: string;
-  title: string;
-  author: string;
-  category: Category | string;
-  coverUrl: string;
-  status: 'disponivel' | 'reservado' | 'trocado';
-}
 
 export function BookCard({ book }: { book: Book }) {
   const meta = categoryMeta[book.category as Category] ?? { label: book.category, accent: 'var(--color-aqpi-navy)' };

@@ -8,6 +8,35 @@ import { CategoryBadge } from '@/components/CategoryBadge';
 import { BookCard } from '@/components/BookCard';
 import { Ticket, ArrowLeft, Info } from 'lucide-react';
 import booksData from '@/data/books.json';
+import type { Metadata } from 'next';
+
+export function generateStaticParams() {
+  return booksData.map((book) => ({ slug: book.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const book = booksData.find(b => b.slug === slug);
+
+  if (!book) {
+    return { title: 'Livro não encontrado' };
+  }
+
+  const description = `${book.title}, de ${book.author} (${book.publisher}, ${book.year}). ${book.synopsis}`.slice(0, 155);
+
+  return {
+    title: `${book.title} — ${book.author}`,
+    description,
+    alternates: { canonical: `/acervo/${book.slug}` },
+    openGraph: {
+      title: `${book.title} | AQPI`,
+      description,
+      url: `/acervo/${book.slug}`,
+      type: 'book',
+      images: [{ url: book.coverUrl, alt: `Capa de ${book.title}` }],
+    },
+  };
+}
 
 export default async function LivroIndividual({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -42,7 +71,7 @@ export default async function LivroIndividual({ params }: { params: Promise<{ sl
               
               <div className="lg:col-span-8 flex flex-col justify-center space-y-10">
                 <div>
-                  <CategoryBadge category={book.category as any} className="mb-6 px-4 py-1.5 text-sm" />
+                  <CategoryBadge category={book.category} className="mb-6 px-4 py-1.5 text-sm" />
                   <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-[var(--color-aqpi-navy)] leading-tight mb-4 tracking-tight">
                     {book.title}
                   </h1>
@@ -95,7 +124,7 @@ export default async function LivroIndividual({ params }: { params: Promise<{ sl
             <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-aqpi-navy)] mb-12">Outros leitores também trocaram</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
               {relatedBooks.map(b => (
-                <BookCard key={b.id} book={b as any} />
+                <BookCard key={b.id} book={b} />
               ))}
             </div>
           </div>

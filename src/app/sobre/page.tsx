@@ -1,5 +1,18 @@
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Sobre',
+  description: 'A AQPI nasceu de uma ideia simples: livro parado em estante não transforma ninguém. Conheça a história e o propósito do projeto.',
+  alternates: { canonical: '/sobre' },
+  openGraph: {
+    title: 'Sobre | AQPI',
+    description: 'Livro parado em estante não transforma ninguém. Conheça a AQPI.',
+    url: '/sobre',
+    type: 'website',
+  },
+};
 
 export default function Sobre() {
   return (
@@ -21,7 +34,7 @@ export default function Sobre() {
           <div className="prose prose-xl prose-headings:text-[var(--color-aqpi-navy)] dark:prose-headings:text-[var(--color-aqpi-cream)] prose-p:text-foreground max-w-none leading-relaxed">
             <h2 className="text-3xl md:text-4xl font-bold mb-8">Por que AQPI?</h2>
             <p>
-              "A Quem Pode Interessar" é a saudação clássica de cartas abertas. É uma entrega ao desconhecido. Quando você solta um livro no mundo, você não sabe quem será o próximo a lê-lo, mas sabe que chegará às mãos de alguém que precisa daquelas palavras.
+              &ldquo;A Quem Pode Interessar&rdquo; é a saudação clássica de cartas abertas. É uma entrega ao desconhecido. Quando você solta um livro no mundo, você não sabe quem será o próximo a lê-lo, mas sabe que chegará às mãos de alguém que precisa daquelas palavras.
             </p>
             <p>
               Nossa missão nasceu de uma inquietação: ver bibliotecas pessoais repletas de obras incríveis acumulando poeira, enquanto tantas pessoas desejam acesso a novas leituras. Queríamos criar um sistema onde a moeda de troca fosse a própria cultura.

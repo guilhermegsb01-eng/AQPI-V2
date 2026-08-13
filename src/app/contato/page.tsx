@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Mail, MapPin } from 'lucide-react';
+import type { Metadata } from 'next';
 
 const InstagramIcon = ({ size = 24 }: { size?: number }) => (
   <svg
@@ -22,6 +23,18 @@ const InstagramIcon = ({ size = 24 }: { size?: number }) => (
     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
   </svg>
 );
+
+export const metadata: Metadata = {
+  title: 'Contato',
+  description: 'Dúvida sobre uma troca, sugestão de livro ou vontade de conversar? Fale com a AQPI.',
+  alternates: { canonical: '/contato' },
+  openGraph: {
+    title: 'Contato | AQPI',
+    description: 'Fale com a AQPI.',
+    url: '/contato',
+    type: 'website',
+  },
+};
 
 export default function Contato() {
   return (

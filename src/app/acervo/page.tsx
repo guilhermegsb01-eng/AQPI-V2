@@ -1,8 +1,20 @@
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { BookGrid } from '@/components/BookGrid';
-import { BookFilters } from '@/components/BookFilters';
+import { AcervoBrowser } from '@/components/AcervoBrowser';
 import booksData from '@/data/books.json';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Acervo',
+  description: `Explore os ${booksData.length} livros disponíveis para troca na AQPI. Use suas fichas para resgatar sua próxima leitura.`,
+  alternates: { canonical: '/acervo' },
+  openGraph: {
+    title: 'Acervo | AQPI',
+    description: 'Explore nossa coleção de livros disponíveis para troca.',
+    url: '/acervo',
+    type: 'website',
+  },
+};
 
 export default function Acervo() {
   return (
@@ -16,22 +28,7 @@ export default function Acervo() {
           </p>
         </div>
         <div className="max-w-[1280px] mx-auto px-6 py-12 md:py-20">
-          <div className="flex flex-col lg:flex-row gap-10">
-            <aside className="w-full lg:w-80 flex-shrink-0">
-              <BookFilters />
-            </aside>
-            <div className="flex-1">
-              <div className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-foreground">
-                <span className="font-bold text-lg">{booksData.length} livros encontrados</span>
-                <select className="bg-transparent border-none font-bold text-[var(--color-aqpi-gold)] focus:ring-0 cursor-pointer p-0 text-right">
-                  <option>Mais recentes</option>
-                  <option>Ordem alfabética</option>
-                  <option>Mais procurados</option>
-                </select>
-              </div>
-              <BookGrid books={booksData} />
-            </div>
-          </div>
+          <AcervoBrowser books={booksData} />
         </div>
       </main>
       <Footer />
