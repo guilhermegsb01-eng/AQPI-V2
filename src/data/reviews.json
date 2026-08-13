@@ -1,0 +1,38 @@
+[
+  {
+    "id": "review-1",
+    "slug": "a-genialidade-de-machado",
+    "bookId": "book-1",
+    "authorName": "Eduarda",
+    "title": "A ambiguidade perfeita de Machado",
+    "lead": "Dom Casmurro não é sobre a traição de Capitu, mas sobre a mente doentia de Bentinho.",
+    "body": "Ler Dom Casmurro na vida adulta revela facetas que a escola não nos ensina. A narrativa em primeira pessoa de Bentinho é a chave para entender a genialidade de Machado de Assis. Não importa se Capitu traiu ou não; o que importa é como o ciúme constrói a sua própria realidade distorcida. \n\n### O foco narrativo\nBentinho, no papel de narrador, molda as lembranças a seu favor, tentando convencer o leitor (e a si mesmo) da sua tese. Uma aula de literatura e psicanálise.",
+    "category": "classicos",
+    "readingTimeMinutes": 5,
+    "publishedAt": "2023-10-05T10:00:00Z"
+  },
+  {
+    "id": "review-2",
+    "slug": "mudando-habitos-com-james-clear",
+    "bookId": "book-2",
+    "authorName": "Guilherme",
+    "title": "Por que a força de vontade não basta",
+    "lead": "A principal lição de Hábitos Atômicos é esquecer as metas e focar nos sistemas.",
+    "body": "Muitas vezes, falhamos em criar novos hábitos porque dependemos apenas da nossa motivação. James Clear mostra, de forma muito pragmática, que o ambiente e a fricção são os verdadeiros definidores do nosso sucesso.\n\nSe você quer ler mais, deixe o livro em cima do travesseiro. Se quer comer melhor, não compre besteiras. A mudança real acontece na margem de 1%.",
+    "category": "desenvolvimento-pessoal",
+    "readingTimeMinutes": 4,
+    "publishedAt": "2023-10-10T14:30:00Z"
+  },
+  {
+    "id": "review-3",
+    "slug": "sapiens-uma-nova-perspectiva",
+    "bookId": "book-3",
+    "authorName": "Lucas Silva",
+    "title": "A ficção como motor da humanidade",
+    "lead": "Como a capacidade de acreditar em mitos coletivos nos fez dominar o planeta.",
+    "body": "Sapiens não é apenas um livro de história; é uma desconstrução de tudo o que achamos que é natural. Harari aponta que conceitos como dinheiro, leis e nações são puramente invenções coletivas que só funcionam porque concordamos em acreditar nelas.\n\nIsso muda a perspectiva de como enxergamos a nossa sociedade moderna e o que podemos construir no futuro.",
+    "category": "nao-ficcao",
+    "readingTimeMinutes": 7,
+    "publishedAt": "2023-10-15T09:15:00Z"
+  }
+]
